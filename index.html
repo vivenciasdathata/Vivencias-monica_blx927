@@ -270,6 +270,31 @@ html{background:#0f1f16;overflow-x:clip}body{overflow-x:clip}
 .destaque{font-family:var(--font-display);font-style:italic;font-size:1.25rem;color:var(--gold-300)!important}
 .btn.sec{background:transparent;color:var(--gold-300);border:1.5px solid rgba(230,204,133,.6);box-shadow:none}
 @media (prefers-reduced-motion: reduce){.dia,.barra i,.zoom img{transition:none}}
+
+/* ===== Próxima etapa (topo) ===== */
+.proxima{position:relative;z-index:1;margin:18px auto 0;max-width:34em;padding:18px 18px 18px;border-radius:22px;text-align:center;border:1.5px solid var(--gold-500);background:linear-gradient(160deg,rgba(207,169,79,.20),rgba(77,107,69,.30));box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.proxima .eyebrow{margin:0 0 4px}
+.proxima .t{font-family:var(--font-display);font-size:1.5rem;font-weight:600;line-height:1.15;margin:0;color:var(--cream-100);text-wrap:balance}
+.proxima .t em{font-style:italic;color:var(--gold-300);font-weight:500}
+.proxima .s{margin:6px 0 14px;font-size:.92rem;color:var(--cream-300)}
+.proxima .s strong{color:var(--gold-300)}
+
+/* ===== Etapas em sanfona ===== */
+.acc-head{cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:18px;position:relative}
+.acc-head .acc-ic{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px auto 0;font-size:.8rem;letter-spacing:.08em;color:var(--gold-300);opacity:.9}
+.acc-head .acc-ic svg{width:18px;height:18px;transition:transform .25s ease}
+.acc-open > .acc-head .acc-ic svg{transform:rotate(180deg)}
+.acc-body[hidden]{display:none}
+.acc-body{padding-top:6px}
+.bloco .acc-head h3,.retorno .acc-head h3,.material .acc-head h3{margin-bottom:0}
+.material .acc-body p,.material .acc-body .btn{margin-top:12px}
+.card .acc-head{padding:16px 52px 16px 18px;border-radius:0}
+.card .acc-head h4{margin:0}
+.card .acc-head .acc-ic{position:absolute;right:14px;top:50%;margin:-14px 0 0;width:28px;height:28px}
+.card .acc-head .acc-ic span{display:none}
+.card .acc-body{padding-top:0}
+.card.acc-open .acc-head{padding-bottom:10px}
+@media (prefers-reduced-motion: reduce){.acc-head .acc-ic svg{transition:none}}
 </style>
 
 </head>
@@ -283,6 +308,12 @@ html{background:#0f1f16;overflow-x:clip}body{overflow-x:clip}
     <h1 class="rise d1" style="margin-top:6px">Bem-vindo(a) ao seu <em>Espaço de Vivências</em></h1>
     <p class="lead rise d2">Este espaço foi preparado com todo o meu carinho e acolhimento para acompanhar a sua jornada de autoconhecimento. Aqui você encontrará os materiais e as vivências disponibilizados para o seu processo. Acesse os conteúdos com tranquilidade, respeitando o seu tempo e as suas necessidades.</p>
     <p class="ordem-box rise d3"><strong>Siga a ordem dos conteúdos.</strong> Cada etapa prepara a próxima, e essa sequência é fundamental para a sua vivência.</p>
+    <div class="proxima rise d3" id="proxima">
+      <p class="eyebrow">Sua próxima etapa é</p>
+      <p class="t" id="prox-titulo">Meditação: <em>O reencontro com a minha essência</em></p>
+      <p class="s" id="prox-sub">Jornada de 21 dias</p>
+      <a class="btn" id="prox-btn" href="#meditacao">Ir para minha etapa</a>
+    </div>
     <div class="divider" aria-hidden="true"><i></i></div>
   </header>
 
@@ -600,6 +631,93 @@ var ETAPA = {
     salvar(); render(true);
   });
   render(false);
+})();
+
+/* ============================================================
+   SANFONA + PRÓXIMA ETAPA
+   Para mudar a etapa indicada no topo, troque o valor de "proxima"
+   por um destes: material, audio1, audio2, audio3, retorno,
+   relatorio, meditacao, guia, calendario, encontro
+   ============================================================ */
+var NAVEGACAO = {
+  proxima: "meditacao",
+  abertasAoEntrar: ["meditacao", "calendario"]   // etapas que já começam abertas
+};
+
+(function () {
+  var seta = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  var ids = { material: ".material", retorno: ".retorno" };
+  for (var k in ids) { var el = document.querySelector(ids[k]); if (el) el.id = k; }
+  var steps = document.querySelectorAll(".steps > .step");
+  for (var i = 0; i < steps.length; i++) steps[i].id = "audio" + (i + 1);
+
+  var mapa = {};
+  function montar(box, alvo, cabecalho) {
+    var head = document.createElement("div");
+    head.className = "acc-head"; head.setAttribute("role", "button"); head.tabIndex = 0;
+    cabecalho.forEach(function (sel) { var e = alvo.querySelector(sel); if (e) head.appendChild(e); });
+    var ic = document.createElement("span"); ic.className = "acc-ic"; ic.innerHTML = "<span>Toque para abrir</span>" + seta;
+    head.appendChild(ic);
+    var body = document.createElement("div"); body.className = "acc-body";
+    while (alvo.firstChild) body.appendChild(alvo.firstChild);
+    alvo.appendChild(head); alvo.appendChild(body);
+    var titulo = head.querySelector("h3,h4");
+    head.setAttribute("aria-label", (titulo ? titulo.textContent.trim() : "Etapa"));
+    function set(aberta) {
+      body.hidden = !aberta; box.classList.toggle("acc-open", aberta);
+      head.setAttribute("aria-expanded", aberta ? "true" : "false");
+      ic.firstChild.textContent = aberta ? "Toque para recolher" : "Toque para abrir";
+    }
+    head.addEventListener("click", function () { set(body.hidden); });
+    head.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); set(body.hidden); } });
+    return set;
+  }
+  ["material", "retorno", "relatorio", "meditacao", "guia", "calendario", "encontro"].forEach(function (id) {
+    var s = document.getElementById(id); if (!s) return;
+    mapa[id] = { el: s, set: montar(s, s, [".doc-ic", ".eyebrow", "h3"]) };
+  });
+  for (var j = 0; j < steps.length; j++) {
+    var card = steps[j].querySelector(".card");
+    mapa[steps[j].id] = { el: steps[j], set: montar(card, card, [".body > .label", ".body > h4"]) };
+  }
+
+  var hash = (location.hash || "").slice(1);
+  for (var id in mapa) mapa[id].set(NAVEGACAO.abertasAoEntrar.indexOf(id) > -1 || id === hash);
+
+  function irPara(id) {
+    if (!mapa[id]) return false;
+    mapa[id].set(true);
+    setTimeout(function () { mapa[id].el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 30);
+    if (history.replaceState) history.replaceState(null, "", "#" + id);
+    return true;
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    if (irPara(a.getAttribute("href").slice(1))) e.preventDefault();
+  });
+  if (hash && mapa[hash]) setTimeout(function () { irPara(hash); }, 300);
+
+  /* Texto do aviso no topo */
+  var nomes = {
+    material: "Seu material", audio1: "Áudio 01: Preparação", audio2: "Áudio 02: Decodificação do Sintoma",
+    audio3: "Áudio 03: Liberação", retorno: "Compartilhe seu relato", relatorio: "Seu relatório integrativo",
+    meditacao: "Meditação: <em>O reencontro com a minha essência</em>", guia: "Meu guia para a vivência",
+    calendario: "Calendário da jornada", encontro: "Encontro de integração"
+  };
+  var p = NAVEGACAO.proxima;
+  document.getElementById("prox-titulo").innerHTML = nomes[p] || "";
+  document.getElementById("prox-btn").setAttribute("href", "#" + p);
+  function atualizaDia() {
+    var sub = document.getElementById("prox-sub");
+    if (p !== "meditacao" && p !== "calendario") { sub.hidden = true; return; }
+    var n = 0; try { n = (JSON.parse(localStorage.getItem("vivencias-monica-jornada21")) || []).length; } catch (e) {}
+    sub.innerHTML = n >= 21 ? "<strong>Jornada concluída</strong> · 21 de 21 dias ✨"
+      : n === 0 ? "Jornada de 21 dias · <strong>comece hoje</strong>"
+      : "Jornada de 21 dias · <strong>dia " + (n + 1) + "</strong> (" + n + (n === 1 ? " concluído)" : " concluídos)");
+  }
+  atualizaDia();
+  document.getElementById("cal").addEventListener("click", atualizaDia);
+  window.addEventListener("hashchange", function () { irPara(location.hash.slice(1)); });
 })();
 </script>
 
