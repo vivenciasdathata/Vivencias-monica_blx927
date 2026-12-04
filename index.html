@@ -197,7 +197,7 @@ footer .sm { font-size: .82rem; opacity: .75; margin: 14px auto 0; max-width: 30
 }
 .copy-row{margin:8px 0 0;text-align:center}
 .copy{background:none;border:0;color:var(--gold-300);font:inherit;font-size:.86rem;text-decoration:underline;text-underline-offset:3px;min-height:40px;padding:6px 12px;cursor:pointer}
-html{background:#0f1f16}
+html{background:#0f1f16;overflow-x:clip}body{overflow-x:clip}
 .saudacao{position:relative;z-index:1;margin:26px 0 0;font-family:var(--font-display);font-style:italic;font-weight:500;font-size:clamp(1.7rem,7vw,2.2rem);color:var(--gold-300);line-height:1.1}
 .ordem-box{position:relative;z-index:1;margin:18px auto 0;max-width:34em;padding:12px 16px;border-radius:16px;border:1px solid rgba(207,169,79,.5);background:rgba(207,169,79,.10);color:var(--cream-100);font-size:.98rem;line-height:1.55;text-wrap:pretty}
 .ordem-box strong{color:var(--gold-300);font-weight:600}
@@ -206,6 +206,70 @@ html{background:#0f1f16}
 .retorno p{margin:0 auto 12px;max-width:30em;color:var(--cream-300);font-size:.98rem;text-wrap:pretty}
 .retorno .btn{margin-top:18px}
 .retorno .num{margin:12px 0 0;font-size:.9rem;color:var(--gold-300)}
+
+/* ===== Nova etapa: Jornada de 21 dias ===== */
+.etapa-head{text-align:center;padding-block:48px 4px}
+.etapa-head h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.9rem,8vw,2.5rem);letter-spacing:.05em;text-transform:uppercase;margin:0;line-height:1.08;color:var(--cream-100);text-wrap:balance}
+.bloco{margin-top:22px;padding:28px 20px 24px;text-align:center;border-radius:26px;border:1px solid rgba(207,169,79,.45);background:linear-gradient(165deg,rgba(248,237,223,.10),rgba(248,237,223,.04))}
+.bloco h3{font-family:var(--font-display);font-size:1.7rem;font-weight:600;margin:0 0 10px;line-height:1.15;text-wrap:balance}
+.bloco h3 em{font-style:italic;color:var(--gold-300);font-weight:500}
+.bloco p{margin:0 auto 12px;max-width:30em;color:var(--cream-300);font-size:.98rem;text-wrap:pretty}
+.bloco .btn{margin-top:16px}
+.bloco .doc-ic{width:46px;height:46px;margin:0 auto 10px;color:var(--gold-300);display:block}
+
+/* Meditação */
+.medit-frame{position:relative;margin:18px -6px 0;border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:var(--forest-950);border:1px solid rgba(207,169,79,.4);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.medit-frame iframe,.medit-frame .capa{position:absolute;inset:0;width:100%;height:100%;border:0}
+.medit-frame .capa{padding:0;cursor:pointer;background:radial-gradient(90% 90% at 50% 40%,var(--moss-600),var(--forest-900) 70%);display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.medit-frame .capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.medit-frame .capa .ph{position:relative;font-family:var(--font-display);font-style:italic;font-size:1.35rem;color:var(--gold-300);padding:0 18px 54px;line-height:1.2}
+.medit-frame .play{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold-300),var(--gold-500));color:var(--ink-on-gold);box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 0 6px rgba(230,204,133,.22)}
+.medit-frame .capa:not(.sem-img) .play{left:14px;top:auto;bottom:14px;margin:0;width:56px;height:56px}
+.medit-frame .capa.sem-img .play{top:auto;bottom:16px;margin-top:0}
+.medit-frame .play svg{width:28px;height:28px;margin-left:4px}
+.link-alt{margin:10px 0 0;font-size:.86rem}
+.link-alt a{color:var(--gold-300);text-underline-offset:3px}
+
+/* Guia vertical com ampliação */
+.guia-v{margin:18px auto 0;max-width:420px;position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:16px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.guia-v img{width:100%;border-radius:16px}
+.guia-v .lupa{position:absolute;right:10px;top:10px;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:rgba(15,31,22,.82);color:var(--gold-300);font-size:.82rem;font-family:var(--font-body)}
+.guia-v .lupa svg{width:16px;height:16px}
+.guia-ph{margin:18px auto 0;max-width:420px;aspect-ratio:2/3;border-radius:16px;border:1.5px dashed rgba(230,204,133,.55);display:grid;place-items:center;color:var(--gold-300);font-size:.9rem;padding:20px}
+.zoom{position:fixed;inset:0;z-index:50;background:rgba(10,20,14,.96);overflow:auto;-webkit-overflow-scrolling:touch;display:none}
+.zoom.on{display:block}
+.zoom img{position:relative;z-index:0;width:100%;max-width:900px;margin:0 auto;cursor:zoom-in;transition:width .2s}
+.zoom.grande img{width:200%;max-width:none;cursor:zoom-out}
+.zoom .fechar{position:fixed;pointer-events:auto;top:max(12px,env(safe-area-inset-top,0px));right:12px;z-index:51;width:48px;height:48px;border-radius:50%;border:0;background:var(--gold-500);color:var(--ink-on-gold);font-size:1.6rem;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.zoom .dica{position:fixed;z-index:51;pointer-events:none;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;padding:8px 14px;border-radius:999px;background:rgba(15,31,22,.85);color:var(--cream-300);font-size:.82rem;white-space:nowrap}
+
+/* Calendário de 21 dias */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(6px,2.2vw,12px);margin:20px 0 0;padding:0;list-style:none}
+.dia{aspect-ratio:1;width:100%;border-radius:50%;border:2px solid var(--gold-500);background:var(--cream-100);color:var(--forest-900);font-family:var(--font-display);font-weight:700;font-size:clamp(1rem,4.2vw,1.25rem);display:grid;place-items:center;padding:0;cursor:pointer;position:relative;transition:background .2s,transform .15s,color .2s;-webkit-tap-highlight-color:transparent}
+.dia:active{transform:scale(.92)}
+.dia svg{display:none;width:58%;height:58%}
+.dia.feito{background:var(--moss-600);color:var(--cream-100);border-color:var(--gold-300);box-shadow:0 0 0 3px rgba(207,169,79,.18)}
+.dia.feito span{display:none}
+.dia.feito svg{display:block}
+.prog-txt{display:flex;justify-content:space-between;align-items:baseline;margin:22px 2px 8px;font-size:.92rem;color:var(--cream-300)}
+.prog-txt strong{font-family:var(--font-display);font-size:1.35rem;color:var(--gold-300)}
+.barra{height:12px;border-radius:999px;background:rgba(248,237,223,.12);border:1px solid rgba(207,169,79,.35);overflow:hidden}
+.barra i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--moss-600),var(--gold-500));transition:width .4s ease}
+.cal-dica{margin:12px 0 0!important;font-size:.84rem!important;opacity:.85}
+.parabens{margin:20px 0 0;padding:20px 18px;border-radius:20px;background:linear-gradient(160deg,rgba(207,169,79,.22),rgba(77,107,69,.35));border:1px solid var(--gold-300)}
+.parabens[hidden]{display:none}
+.parabens h4{font-family:var(--font-display);font-size:1.5rem;margin:0 0 6px;color:var(--gold-300);font-weight:600}
+.parabens p{margin:0 auto!important;color:var(--cream-100)!important}
+.afirmacao{margin:26px auto 0;max-width:26em;padding:20px 18px;border-top:1px solid rgba(207,169,79,.45);border-bottom:1px solid rgba(207,169,79,.45);font-family:var(--font-display);font-style:italic;font-size:1.35rem;line-height:1.35;color:var(--cream-100);text-wrap:balance}
+
+/* Próximo encontro */
+.encontro-data{display:inline-grid;gap:2px;margin:6px auto 16px;padding:14px 22px;border-radius:20px;background:rgba(207,169,79,.12);border:1px solid rgba(207,169,79,.5)}
+.encontro-data .d{font-family:var(--font-display);font-size:1.6rem;font-weight:700;color:var(--gold-300);line-height:1.1}
+.encontro-data .h{font-size:.95rem;color:var(--cream-100)}
+.encontro-data .m{font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-300)}
+.destaque{font-family:var(--font-display);font-style:italic;font-size:1.25rem;color:var(--gold-300)!important}
+.btn.sec{background:transparent;color:var(--gold-300);border:1.5px solid rgba(230,204,133,.6);box-shadow:none}
+@media (prefers-reduced-motion: reduce){.dia,.barra i,.zoom img{transition:none}}
 </style>
 
 </head>
@@ -312,6 +376,84 @@ html{background:#0f1f16}
       <p class="num">WhatsApp: +55 11 99498-9330</p>
       <p class="copy-row"><button type="button" class="copy" data-url="+55 11 99498-9330">Copiar número</button></p>
     </section>
+
+    <!-- ===== NOVA ETAPA — Jornada de 21 dias (dez/2026) ===== -->
+    <div class="divider" aria-hidden="true" style="margin-top:52px"><i></i></div>
+    <section class="etapa-head" aria-labelledby="etapa-titulo">
+      <p class="eyebrow">Nova etapa</p>
+      <h2 id="etapa-titulo">Integração e sustentação</h2>
+    </section>
+
+    <!-- 1. Relatório -->
+    <section class="bloco" id="relatorio" aria-labelledby="rel-titulo">
+      <svg class="doc-ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h16l8 8v28a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M29 5v8h8"/><path d="M17 25c2-4 5-4 7 0s5 4 7 0"/><path d="M17 33h14"/></svg>
+      <p class="eyebrow">Relatório de acompanhamento integrativo</p>
+      <h3 id="rel-titulo">Uma jornada de consciência e integração</h3>
+      <p>Um olhar cuidadoso sobre o caminho que percorremos juntas, preparado especialmente para você.</p>
+      <a class="btn" id="btn-relatorio" href="#" target="_blank" rel="noopener noreferrer">Acessar meu relatório</a>
+      <p class="pending-note" hidden>O relatório estará disponível em breve.</p>
+    </section>
+
+    <!-- 2. Meditação -->
+    <section class="bloco" id="meditacao" aria-labelledby="med-titulo">
+      <p class="eyebrow">Sustentação consciente · Jornada de 21 dias</p>
+      <h3 id="med-titulo">O reencontro com a <em>minha essência</em></h3>
+      <p>Após tudo o que vivenciamos até aqui, iniciamos uma nova etapa, dedicada à integração e à sustentação das transformações.</p>
+      <p>Durante os próximos 21 dias, convido você a reservar um momento diário de conexão consigo mesma, cultivando presença, autenticidade e acolhimento.</p>
+      <div class="medit-frame" id="medit-frame">
+        <button type="button" class="capa" id="medit-capa" aria-label="Iniciar a meditação O reencontro com a minha essência">
+          <span class="ph">O reencontro com a minha essência</span>
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <button type="button" class="btn" id="btn-meditar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>
+        Iniciar minha meditação
+      </button>
+      <p class="link-alt">Prefere ouvir pelo app? <a id="link-yt" href="#" target="_blank" rel="noopener noreferrer">Abrir no YouTube</a></p>
+    </section>
+
+    <!-- 3. Guia -->
+    <section class="bloco" id="guia" aria-labelledby="guia-titulo">
+      <p class="eyebrow">Orientações</p>
+      <h3 id="guia-titulo">Meu guia para a vivência</h3>
+      <p>Toque na imagem para ampliar.</p>
+      <div id="guia-slot"></div>
+    </section>
+
+    <!-- 4. Calendário -->
+    <section class="bloco" id="calendario" aria-labelledby="cal-titulo">
+      <p class="eyebrow">Meus 21 dias</p>
+      <h3 id="cal-titulo">Calendário da jornada</h3>
+      <p>A cada dia de meditação, toque no círculo para marcar. Se tocar por engano, é só tocar de novo.</p>
+      <ol class="cal" id="cal" aria-label="Dias da jornada"></ol>
+      <div class="prog-txt"><span>Seu caminho</span><span><strong id="cont">0</strong> de 21 dias</span></div>
+      <div class="barra" role="progressbar" aria-label="Progresso da jornada" aria-valuemin="0" aria-valuemax="21" aria-valuenow="0" id="barra"><i id="barra-fill"></i></div>
+      <p class="cal-dica">Seu progresso fica salvo automaticamente neste celular e navegador.</p>
+      <div class="parabens" id="parabens" hidden role="status">
+        <h4>Você completou os 21 dias ✨</h4>
+        <p>Que bonito ver você chegar até aqui. Cada dia foi um gesto de cuidado e de presença consigo mesma. Celebre esse reencontro: ele é seu e continua vivo em você.</p>
+      </div>
+      <p class="afirmacao">“Meu valor está na minha essência. Eu me acolho, me reconheço e confio em quem sou.”</p>
+    </section>
+
+    <!-- 5. Próximo encontro -->
+    <section class="bloco" id="encontro" aria-labelledby="enc-titulo">
+      <p class="eyebrow">Nosso próximo encontro</p>
+      <h3 id="enc-titulo">Encontro de integração</h3>
+      <div class="encontro-data">
+        <span class="d">Domingo, 06/12</span>
+        <span class="h">às 16h · horário de Brasília</span>
+        <span class="m">Videochamada</span>
+      </div>
+      <p>Neste encontro, vou apresentar detalhadamente a leitura integrativa, esclarecer suas dúvidas, acolher suas percepções e alinhar a continuidade da sua jornada.</p>
+      <p class="destaque">Reserve esse momento para você.</p>
+      <p>O link da videochamada será enviado pelo WhatsApp.</p>
+      <a class="btn sec" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Encontro%20de%20integra%C3%A7%C3%A3o%20%E2%80%94%20Viv%C3%AAncias%20da%20Thata&amp;dates=20261206T190000Z%2F20261206T200000Z&amp;details=O%20link%20da%20videochamada%20ser%C3%A1%20enviado%20pelo%20WhatsApp." target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
+        Adicionar à minha agenda
+      </a>
+    </section>
   </main>
 
   <footer>
@@ -362,6 +504,103 @@ var CONFIG = {
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".copy");if(!b)return;var u=b.getAttribute("data-url");function ok(){b.textContent="Link copiado";setTimeout(function(){b.textContent="Copiar link"},2000)}
 try{navigator.clipboard.writeText(u).then(ok,function(){fb()})}catch(x){fb()}
 function fb(){var a=document.createElement("textarea");a.value=u;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(x){window.prompt&&0}document.body.removeChild(a)}});
+
+/* ============================================================
+   NOVA ETAPA — LINKS E IMAGENS (é só colar entre as aspas)
+   Deixe "" enquanto não estiver disponível.
+   ============================================================ */
+var ETAPA = {
+  relatorio: "",                       // link do PDF do relatório (Google Drive, acesso restrito)
+  meditacaoId: "Cx9ByGtIwTI",          // ID do vídeo do YouTube (youtu.be/ID)
+  capaMeditacao: "capa-meditacao.jpg",                 // ex.: "capa-meditacao.jpg" (imagem horizontal)
+  guia: "guia-vivencia.jpg"                           // ex.: "guia-vivencia.jpg" (imagem vertical)
+};
+
+(function () {
+  /* 1. Relatório */
+  var rb = document.getElementById("btn-relatorio");
+  var rn = rb.parentElement.querySelector(".pending-note");
+  if (/^https:\/\//i.test(ETAPA.relatorio)) { rb.href = ETAPA.relatorio; }
+  else {
+    rb.removeAttribute("href"); rb.removeAttribute("target");
+    rb.setAttribute("role", "link"); rb.setAttribute("aria-disabled", "true");
+    rb.classList.add("is-pending"); rn.hidden = false;
+  }
+
+  /* 2. Meditação: a capa vira o player ao tocar */
+  var id = ETAPA.meditacaoId, frame = document.getElementById("medit-frame"), capa = document.getElementById("medit-capa");
+  document.getElementById("link-yt").href = "https://youtu.be/" + id;
+  if (ETAPA.capaMeditacao) {
+    var ci = document.createElement("img"); ci.src = ETAPA.capaMeditacao; ci.alt = ""; capa.insertBefore(ci, capa.firstChild);
+    capa.querySelector(".ph").remove();
+  } else { capa.classList.add("sem-img"); }
+  function iniciar() {
+    if (!frame.querySelector("iframe")) {
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&playsinline=1&rel=0&modestbranding=1";
+      f.title = "Meditação: O reencontro com a minha essência";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      frame.innerHTML = ""; frame.appendChild(f);
+    }
+    frame.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  capa.addEventListener("click", iniciar);
+  document.getElementById("btn-meditar").addEventListener("click", iniciar);
+
+  /* 3. Guia com ampliação */
+  var slot = document.getElementById("guia-slot");
+  if (ETAPA.guia) {
+    slot.innerHTML = '<button type="button" class="guia-v" id="guia-abrir" aria-label="Ampliar o guia para a vivência"><img src="' + ETAPA.guia + '" alt="Meu guia para a vivência: orientações para os 21 dias de meditação" loading="lazy"><span class="lupa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg>Ampliar</span></button>';
+    var z = document.createElement("div");
+    z.className = "zoom"; z.setAttribute("role", "dialog"); z.setAttribute("aria-label", "Guia ampliado");
+    z.innerHTML = '<img src="' + ETAPA.guia + '" alt="Meu guia para a vivência, ampliado"><p class="dica">Toque na imagem para aproximar</p><button type="button" class="fechar" aria-label="Fechar">×</button>';
+    document.body.appendChild(z);
+    var fechar = z.querySelector(".fechar");
+    document.getElementById("guia-abrir").addEventListener("click", function () { z.classList.add("on"); document.body.style.overflow = "hidden"; fechar.focus(); });
+    function fecha() { z.classList.remove("on", "grande"); document.body.style.overflow = ""; document.getElementById("guia-abrir").focus(); }
+    fechar.addEventListener("click", fecha);
+    z.querySelector("img").addEventListener("click", function () { z.classList.toggle("grande"); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && z.classList.contains("on")) fecha(); });
+  } else {
+    slot.innerHTML = '<div class="guia-ph">O guia será disponibilizado em breve.</div>';
+  }
+
+  /* 4. Calendário de 21 dias (salvo neste navegador) */
+  var KEY = "vivencias-monica-jornada21", feitos = [];
+  try { feitos = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { feitos = []; }
+  var cal = document.getElementById("cal"), cont = document.getElementById("cont"),
+      barra = document.getElementById("barra"), fill = document.getElementById("barra-fill"), parabens = document.getElementById("parabens");
+  var check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  for (var d = 1; d <= 21; d++) {
+    var li = document.createElement("li");
+    li.innerHTML = '<button type="button" class="dia" data-d="' + d + '" aria-pressed="false"><span>' + d + '</span>' + check + '</button>';
+    cal.appendChild(li);
+  }
+  function salvar() { try { localStorage.setItem(KEY, JSON.stringify(feitos)); } catch (e) {} }
+  function render(celebrar) {
+    var bs = cal.querySelectorAll(".dia");
+    for (var i = 0; i < bs.length; i++) {
+      var n = +bs[i].getAttribute("data-d"), on = feitos.indexOf(n) > -1;
+      bs[i].classList.toggle("feito", on);
+      bs[i].setAttribute("aria-pressed", on ? "true" : "false");
+      bs[i].setAttribute("aria-label", "Dia " + n + (on ? ", concluído" : ""));
+    }
+    cont.textContent = feitos.length;
+    fill.style.width = (feitos.length / 21 * 100) + "%";
+    barra.setAttribute("aria-valuenow", feitos.length);
+    var completo = feitos.length === 21;
+    parabens.hidden = !completo;
+    if (completo && celebrar) parabens.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  cal.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".dia"); if (!b) return;
+    var n = +b.getAttribute("data-d"), i = feitos.indexOf(n);
+    if (i > -1) feitos.splice(i, 1); else feitos.push(n);
+    salvar(); render(true);
+  });
+  render(false);
+})();
 </script>
 
 </body>
